@@ -154,6 +154,7 @@ ${HOME}/.asdf/plugins/ruby : | ${HOME}/.local/bin/asdf
 
 emacs : ${EMACS_D}/init.el ${EMACS_D}/custom.el \
         ${EMACS_D}/elisp   ${EMACS_D}/templates \
+		${HOME}/.local/share/emacs/bookmarks    \
         ${HOME}/.local/state/emacs/projects     \
         fortune
 
@@ -167,6 +168,10 @@ ${EMACS_D}/init.el   \
 ${EMACS_D}/elisp     \
 ${EMACS_D}/templates : | ${EMACS_D}
 	ln -sf $(realpath ./$(@F)) ${EMACS_D}
+
+${HOME}/.local/share/emacs/bookmarks : bookmarks
+	mkdir -p $(@D)
+	ln -sf $(realpath ./bookmarks) $@
 
 ${HOME}/.local/state/emacs/projects :
 	mkdir -p $(@D)

@@ -243,6 +243,9 @@
 
 
 
+(prog1 :bookmark
+  (setopt bookmark-default-file "~/.local/share/emacs/bookmarks"))
+
 (prog1 :org-mode
   (setopt org-agenda-files '("~/Documents/org/")
           org-cycle-separator-lines 1

@@ -1,0 +1,45 @@
+;;;; Emacs Bookmark Format Version 1;;;; -*- coding: utf-8-emacs; mode: lisp-data -*-
+;;; This format is meant to be slightly human-readable;
+;;; nevertheless, you probably don't want to edit it.
+;;; -*- End Of Bookmark File Format Version Stamp -*-
+(("(emacs) Change Log"
+ (front-context-string . "30.3 Change Logs")
+ (rear-context-string . "p: Maintaining\n\n")
+ (position . 1295213)
+ (last-modified 27344 59239 726524 272000)
+ (filename . "/usr/share/info/emacs")
+ (info-node . "Change Log")
+ (handler . Info-bookmark-jump))
+("(emacs) Bookmarks"
+ (front-context-string . "15.8 Bookmarks\n=")
+ (rear-context-string . " Up: Registers\n\n")
+ (position . 292564)
+ (last-modified 27344 59180 84774 321000)
+ (filename . "/usr/share/info/emacs")
+ (info-node . "Bookmarks")
+ (handler . Info-bookmark-jump))
+("(emacs) Directory Variables"
+ (front-context-string . "51.2.5 Per-Direc")
+ (rear-context-string . " Up: Variables\n\n")
+ (position . 1865784)
+ (last-modified 27344 59048 955118 640000)
+ (filename . "/usr/share/info/emacs")
+ (info-node . "Directory Variables")
+ (handler . Info-bookmark-jump))
+("(make) Prerequisite Types"
+ (front-context-string . "4.3 Types of Pre")
+ (rear-context-string . "ax,  Up: Rules\n\n")
+ (position . 78564)
+ (last-modified 27333 8056 969301 663000)
+ (filename . "/usr/share/info/make")
+ (info-node . "Prerequisite Types")
+ (handler . Info-bookmark-jump))
+("(make) Automatic Variables"
+ (front-context-string . "10.5.3 Automatic")
+ (rear-context-string . " Pattern Rules\n\n")
+ (position . 78718)
+ (last-modified 27333 7467 669877 814000)
+ (filename . "/usr/share/info/make")
+ (info-node . "Automatic Variables")
+ (handler . Info-bookmark-jump))
+)
