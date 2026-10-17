@@ -191,6 +191,19 @@
 ;;
 (prog1 :project
   (require 'project)
+  ;; The most reasonable folder to store the project list file is
+  ;; $XDG_STATE_HOME. According to the XDG Base Directory
+  ;; Specification version 0.8 (8th May 2021):
+
+  ;; "The $XDG_STATE_HOME contains state data that should persist
+  ;; between (application) restarts, but that is not important or
+  ;; portable enough to the user that it should be stored in
+  ;; $XDG_DATA_HOME. It may contain:
+
+  ;; * actions history (logs, history, recently used files, ...)
+
+  ;; * current state of the application that can be reused on a
+  ;;   restart (view, layout, open files, undo history, ...)"
   (setopt project-list-file "~/.local/state/emacs/projects"))
 
 (prog1 :eglot
