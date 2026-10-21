@@ -212,7 +212,7 @@
    "I've tested Eglot+Imenu a bit in a Ruby+Sorbet project and it"
    "bugs when *Rescan* is used, whereas Imenu works fine by itself."
    'eglot-stay-out-of '(imenu))
-  (when (version<= emacs-version "30")
+  (when (version<= emacs-version "30.2")
     (advice-add #'jsonrpc-connection-receive :before
                 #'my/jsonrpc-connection-receive)))
 
