@@ -1,3 +1,8 @@
+2026-10-22  Mario Maia  <mario.mtbr+github@outlook.com>
+
+	* init.el (:bookmark): Created bookmarks file containing a few
+	entries pointing to useful documentation.
+
 2026-10-15  Mario Maia  <mario.mtbr+github@outlook.com>
 
 	* init.el: Remove fortune.el. This builtin library is kind of a
