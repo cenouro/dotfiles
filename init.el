@@ -118,6 +118,10 @@
   (windmove-swap-states-default-keybindings '(shift super)))
 
 (prog1 :emacs
+  (my/customize-set-variable
+   "Follow symlinks to files in git repositories without asking for"
+   "confirmation."
+   'vc-follow-symlinks t)
   (keymap-global-set "M-o" #'other-window))
 
 
