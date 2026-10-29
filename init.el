@@ -263,6 +263,14 @@
 (prog1 :bookmark
   (setopt bookmark-default-file "~/.local/share/emacs/bookmarks"))
 
+(prog1 :dired
+  (with-eval-after-load 'dired
+    ;; Using "o" for `dired-display-file' makes browsing more
+    ;; comfortable and doable with only one hand in the keyboard: go
+    ;; up and down with "n" and "p", and "preview" files with "o".
+    (keymap-set dired-mode-map "C-o" #'dired-find-file-other-window)
+    (keymap-set dired-mode-map "o"   #'dired-display-file)))
+
 (prog1 :flyspell
   ;; Just a placeholder section, for now. Until my personal dictionary
   ;; becomes big enough, there is no reason to add it to version
