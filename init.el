@@ -263,6 +263,12 @@
 (prog1 :bookmark
   (setopt bookmark-default-file "~/.local/share/emacs/bookmarks"))
 
+(prog1 :flyspell
+  ;; Just a placeholder section, for now. Until my personal dictionary
+  ;; becomes big enough, there is no reason to add it to version
+  ;; control and further tweak this section.
+  (setopt ispell-program-name "aspell"))
+
 (prog1 :org-mode
   (setopt org-agenda-files '("~/Documents/org/")
           org-cycle-separator-lines 1
