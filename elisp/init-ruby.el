@@ -29,12 +29,24 @@
 
 
 (define-skeleton minitest-skeleton
-  "Skeleton for *_test.rb files."
+  "Skeleton for test_*.rb and *_test.rb minitest files."
   nil
-  "require 'minitest/autorun'" \n \n
-  "class Test"
-  (replace-regexp-in-string (rx (or "-" (seq "_" (? "test.rb"))))
-                            "" (capitalize (buffer-name)))
+  "# typed: true" \n
+  "# frozen_string_literal: true" \n \n
+  "require 'test_helper'" \n \n
+  (when (string-match-p (rx (and bos "test_")) (buffer-name))
+    (format "class Test%s"
+            (replace-regexp-in-string (rx (or (and bos "test_")
+                                              "-"
+                                              "_"
+                                              (and ".rb" eos)))
+                                      "" (capitalize (buffer-name)))))
+  (when (string-match-p (rx (and "_test.rb" eos)) (buffer-name))
+    (format "class %sTest"
+            (replace-regexp-in-string (rx (or "-"
+                                              "_"
+                                              (and "test.rb" eos)))
+                                      "" (capitalize (buffer-name)))))
   " < Minitest::Test" \n
   "def test_" _ > \n
   "end" > \n
