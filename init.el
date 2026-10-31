@@ -261,7 +261,8 @@
 
 
 (prog1 :bookmark
-  (setopt bookmark-default-file "~/.local/share/emacs/bookmarks"))
+  (setopt bookmark-default-file      "~/.local/share/emacs/bookmarks"
+          bookmark-bmenu-file-column 60))
 
 (prog1 :dired
   (with-eval-after-load 'dired
