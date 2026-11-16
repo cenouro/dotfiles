@@ -283,8 +283,17 @@
   (setopt ispell-program-name "aspell"))
 
 (prog1 :org-mode
+  (my/customize-set-variable
+   "I've tried using -2, -1, 1 and 2. Each value has it's quirks, and"
+   "my conclusion is that -2 is the clear winner. The problem with -1"
+   "and 1 is that they add spacing between headings when there is a"
+   "blank line after the first heading last paragraph. The problem"
+   "with 2 is that blank lines can be considered as content for empty"
+   "headings. -2 works like 2, which is what I want, without the"
+   "empty headings shenanigans."
+   'org-cycle-separator-lines -2)
+
   (setopt org-agenda-files '("~/Documents/org/")
-          org-cycle-separator-lines 1
           org-startup-indented t
           org-startup-folded 'show2levels
           org-enforce-todo-dependencies t
