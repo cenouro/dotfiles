@@ -262,7 +262,11 @@
 
 (prog1 :bookmark
   (setopt bookmark-default-file      "~/.local/share/emacs/bookmarks"
-          bookmark-bmenu-file-column 60))
+          bookmark-bmenu-file-column 60
+          bookmark-save-flag         1
+          bookmark-automatically-show-annotations t)
+  (with-eval-after-load 'init-flymake
+    (add-hook 'bookmark-edit-annotation-mode-hook #'my/flymake-languagetool-load)))
 
 (prog1 :dired
   (with-eval-after-load 'dired
