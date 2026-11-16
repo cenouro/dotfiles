@@ -2,7 +2,33 @@
 ;;; This format is meant to be slightly human-readable;
 ;;; nevertheless, you probably don't want to edit it.
 ;;; -*- End Of Bookmark File Format Version Stamp -*-
-(("(emacs) Change Log"
+(("(org) Repeated tasks				[recurring]"
+ (front-context-string . "8.3.2 Repeated t")
+ (rear-context-string . "and Scheduling\n\n")
+ (position . 254682)
+ (last-modified 27368 56030 943690 219000)
+ (filename . "/usr/share/info/org")
+ (info-node . "Repeated tasks")
+ (handler . Info-bookmark-jump)
+ (annotation . "\nDon't forget about the following arcticle:\n\n	https://karl-voit.at/2017/01/15/org-clone-subtree-with-time-shift/\n\nThe author argues the use of recurring tasks and proposes a better\nsolution. A summary follows in case the URL becomes unavailable.\n\n\f\nThe Problem with Repeater Intervals\n\nLet's assume, we are joining a volleyball team which has a training on\nMonday 7pm to 8:30pm. This can be easily defined like:\n\n	* [2017-01-16 Mon 19:00-20:30 +1w] Volleyball training\n    \nThis creates a recurring event on the agenda.\n\nThere are several issues with this approach:\n\n	* What about cancellations or school holidays, where there is no\n      sports hall available?\n\n	* I'd have the recurring event on my agenda without the\n      possibility to define exceptions.\n\n	* Furthermore, when I want to add notes to specific trainings, I'd\n      end up with a very long body for this single training heading.\n\n\f\nOrg-Knowledge to the Rescue\n\nUse M-x org-clone-subtree-with-time-shift\n\nWith our volleyball example, this would look like that:\n\n	* [2017-01-16 Mon 19:00-20:30] Volleyball training\n\nThen invoke M-x org-clone-subtree-with-time-shift, ask for twenty\ncopies (or how many weeks in advance you want to define trainings),\nand a time-shift of 1w.\n\nThen you end up with following headings:\n\n	* [2017-01-16 Mon 19:00-20:30] Volleyball training\n	* [2017-01-23 Mon 19:00-20:30] Volleyball training\n	* [2017-01-30 Mon 19:00-20:30] Volleyball training\n	* [2017-02-06 Mon 19:00-20:30] Volleyball training\n	[...]\n\nNow you have in total twenty-one instances of your volleyball training\nevent. You are now free to delete single occurrences (canceled\ntrainings), delete a series of trainings (school holidays with no\nhall), move single occurrences to different days (exceptions), and you\nare able to add notes to single trainings more easily.\n\nIt is highly recommended to create a simple recurring TODO scheduled\nafter the last clone which reminds you of creating the clones for the\nnext series of events.\n"))
+("(org) Deadlines and Scheduling"
+ (front-context-string . "8.3 Deadlines an")
+ (rear-context-string . "ates and Times\n\n")
+ (position . 248742)
+ (last-modified 27368 50889 84993 382000)
+ (filename . "/usr/share/info/org")
+ (info-node . "Deadlines and Scheduling")
+ (handler . Info-bookmark-jump))
+("(elisp) Rx Notation					[regex]"
+ (front-context-string . "35.3.3 The ‘rx’ ")
+ (rear-context-string . "ar Expressions\n\n")
+ (position . 3143438)
+ (last-modified 27365 721 2076 870000)
+ (filename . "/usr/share/info/elisp")
+ (info-node . "Rx Notation")
+ (handler . Info-bookmark-jump)
+ (annotation . ""))
+("(emacs) Change Log"
  (front-context-string . "30.3 Change Logs")
  (rear-context-string . "p: Maintaining\n\n")
  (position . 1295213)
