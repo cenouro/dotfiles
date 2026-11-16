@@ -261,8 +261,11 @@
 
 
 (prog1 :bookmark
+  (my/customize-set-variable
+   "This ensures enough space for showing appended '[tags]' when"
+   "`list-bookmarks' is used."
+   'bookmark-bmenu-file-column 60)
   (setopt bookmark-default-file      "~/.local/share/emacs/bookmarks"
-          bookmark-bmenu-file-column 60
           bookmark-save-flag         1
           bookmark-automatically-show-annotations t)
   (with-eval-after-load 'init-flymake
