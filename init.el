@@ -304,6 +304,8 @@
   (setopt org-todo-keywords
           '((sequence "TODO(t)" "WAITING(w)" "VERIFY(v)"
                       "|" "DONE(d)" "CANCELED(c)"))
+          org-todo-keyword-faces
+          '(("SKIP" . (:background "gold" :inherit org-done)))
           org-log-into-drawer t)
 
   (global-set-key (kbd "C-c a") #'org-agenda)
