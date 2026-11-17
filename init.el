@@ -169,6 +169,10 @@
   (customize-set-variable 'add-log-full-name "Mario Maia")
   (customize-set-variable 'add-log-mailing-address
                           "mario.mtbr+github@outlook.com")
+  (my/customize-set-variable
+   "Using t here results in a much more consistent and predictable"
+   "behavior than using nil."
+   'add-log-keep-changes-together t)
   (with-eval-after-load 'init-flymake
     (add-hook 'change-log-mode-hook #'my/flymake-languagetool-load)))
 

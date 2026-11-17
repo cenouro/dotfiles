@@ -1,3 +1,8 @@
+2026-12-02  Mario Maia  <mario.mtbr+github@outlook.com>
+
+	* init.el (:changelog): Tweaked the variable
+	add-log-keep-changes-together.
+
 2026-11-17  Mario Maia  <mario.mtbr+github@outlook.com>
 
 	* elisp/init-ruby.el (minitest-skeleton): Slightly refactored and
