@@ -1,3 +1,21 @@
+2026-11-17  Mario Maia  <mario.mtbr+github@outlook.com>
+
+	* elisp/init-ruby.el (minitest-skeleton): Slightly refactored and
+	improved. It also now works with files named either test_*.rb or
+	*_test.rb.
+
+	* init.el (:bookmark): This section can be considered as
+	"production ready". Sane defaults and usefull settings have been
+	configured and tested for a few weeks. Grammar checking has been
+	enabled when editing annotations.
+	(:org-mode): Can also be considered as "production ready". Worthy
+	of note is org-cycle-separator-lines; I've tested different values
+	and concluded -2 is the best option.
+
+	* bookmarks: The most essential bookmarks have been added: regular
+	expressions in elisp, org-mode recurring tasks, makefile automatic
+	variables and prerequisite types.
+
 2026-10-22  Mario Maia  <mario.mtbr+github@outlook.com>
 
 	* init.el (:bookmark): Created bookmarks file containing a few
