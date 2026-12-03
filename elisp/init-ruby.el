@@ -3,9 +3,14 @@
 ;;; Commentary:
 
 ;;; Code:
-(add-hook 'ruby-mode-hook #'inf-ruby-minor-mode)
-(define-key ruby-mode-map (kbd "C-c ?") #'yari)
 (add-to-list 'auto-mode-alist '("/\\.irbrc\\'" . ruby-mode))
+
+
+(add-hook 'ruby-mode-hook #'inf-ruby-minor-mode)
+(define-key ruby-mode-map (kbd "C-c C-s") #'inf-ruby-console-auto)
+
+
+(define-key ruby-mode-map (kbd "C-c ?") #'yari)
 
 
 (with-eval-after-load 'compile
