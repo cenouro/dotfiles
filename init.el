@@ -287,7 +287,8 @@
   ;; Just a placeholder section, for now. Until my personal dictionary
   ;; becomes big enough, there is no reason to add it to version
   ;; control and further tweak this section.
-  (setopt ispell-program-name "aspell"))
+  (setopt ispell-program-name   "aspell"
+          ispell-silently-savep t))
 
 (prog1 :org-mode
   (my/customize-set-variable
