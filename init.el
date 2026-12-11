@@ -238,6 +238,9 @@
 (prog1 :markdown-mode
   (ensure-package 'markdown-mode 'nongnu))
 
+(prog1 :ssh-config-mode-el
+  (ensure-vc-package 'ssh-config-mode-el (github "peterhoeg/ssh-config-mode-el")))
+
 (prog1 :yaml-mode
   (ensure-package 'yaml-mode 'nongnu)
   (with-eval-after-load 'yaml-mode
