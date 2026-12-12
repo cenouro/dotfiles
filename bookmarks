@@ -2,7 +2,16 @@
 ;;; This format is meant to be slightly human-readable;
 ;;; nevertheless, you probably don't want to edit it.
 ;;; -*- End Of Bookmark File Format Version Stamp -*-
-(("(org) Repeated tasks				[recurring]"
+(("(gpg) Specify a User ID				[fingerprint, keyid]"
+ (front-context-string . "7 How to Specify")
+ (rear-context-string . "EMON,  Up: Top\n\n")
+ (position . 74161)
+ (last-modified 27420 42723 423266 414000)
+ (filename . "/usr/share/info/gnupg")
+ (info-node . "Specify a User ID")
+ (handler . Info-bookmark-jump)
+ (annotation . "\nMost important part of the documentation:\n\n	\"The use of key Ids is just a shortcut, for all automated\n	processing the fingerprint should be used.\"\n\n	\"When using 'gpg' an exclamation mark (!) may be appended to force\n	using the specified primary or secondary key and not to try and\n	calculate which primary or secondary key to use.\"\n\n\n\nUsing \"--keyid-format=long\" will show enough information about the\nprimary key, and the key ID of subkeys. To get the fingerprint of\nsubkeys, use \"--fingerprint\" TWICE.\n\n\nThe key fingerprint is the entire string composed of 40 hex\ncharacters.\nThe key ID is the last 64 bits of the key fingerprint.\n\nExample:\n\n	sec   rsa4096/9BA7470D249BCCD1 2024-01-24 [SC] [expires: 2028-01-31]\n	      5578A4AE499E067C0CAD67D79BA7470D249BCCD1\n	[...]\n\nThe first line contains the key ID, after the \"rsa4096/\" part.\nThe second line contains the fingerprint.\n\n                        9BA7470D249BCCD1\n5578A4AE499E067C0CAD67D79BA7470D249BCCD1\n"))
+("(org) Repeated tasks				[recurring]"
  (front-context-string . "8.3.2 Repeated t")
  (rear-context-string . "and Scheduling\n\n")
  (position . 254682)
