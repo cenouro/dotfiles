@@ -238,8 +238,12 @@
 (prog1 :markdown-mode
   (ensure-package 'markdown-mode 'nongnu))
 
-(prog1 :ssh-config-mode-el
-  (ensure-vc-package 'ssh-config-mode-el (github "peterhoeg/ssh-config-mode-el")))
+(prog1 :ssh-config-mode
+  ;; Honestly, it's better and simpler to just use Vim or Neovim to
+  ;; edit SSH configuration files: such files don't need to be edited
+  ;; often enough to justify the installation of packages available
+  ;; only through GitHub or MELPA.
+  nil)
 
 (prog1 :yaml-mode
   (ensure-package 'yaml-mode 'nongnu)
