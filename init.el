@@ -82,6 +82,8 @@
 
 (prog1 :page-break-lines
   (ensure-package 'page-break-lines 'nongnu)
+  (require 'page-break-lines)
+  (my/add-to-list 'page-break-lines-modes 'makefile-gmake-mode)
   (global-page-break-lines-mode 1))
 
 (prog1 :eldoc
