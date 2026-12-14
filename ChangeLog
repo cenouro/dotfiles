@@ -1,3 +1,22 @@
+2026-12-14  Mario Maia  <mario.mtbr+github@outlook.com>
+
+	* bookmarks: Two entries and, more importantly, annotations have
+	been added: Keyboard Configuration and GPG documentation regarding
+	key IDs and fingerprints.
+
+	* init.el (:flyspell): Enabled auto-saving of the personal
+	dictionary.
+	(:ssh-config-mode): Tried a package that provides syntax
+	highlighting for such files, but it does more than just syntax
+	highlight and is only available through MELPA. It's easier to just
+	use Vim for these files. The package has been removed and the
+	section has been left as a "placeholder".
+
+	* elisp/init-ruby.el (ruby-mode-map): "C-c C-s" now runs
+	inf-ruby-console-auto. Inside a Ruby project, this function acts
+	like bin/console and properly loads gems in the bundle instead of
+	just launching an "empty" irb process.
+
 2026-12-02  Mario Maia  <mario.mtbr+github@outlook.com>
 
 	* init.el (:changelog): Tweaked the variable
