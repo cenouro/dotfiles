@@ -70,13 +70,15 @@ PACKAGES += mpv fonts-jetbrains-mono
 .PHONY : asdf-vm asdf-nodejs asdf-ruby
 
 
-/etc/apt/preferences.d/blacklist : apt-blacklist
-	cp --update apt-blacklist $@
-
+
 install : /etc/apt/preferences.d/blacklist
 	apt update && apt install -y ${PACKAGES} ${BUILD_ESSENTIAL}
 
+/etc/apt/preferences.d/blacklist : apt-blacklist
+	cp --update apt-blacklist $@
 
+
+
 git : ${HOME}/.config/git/config
 
 ${HOME}/.config/git/config :
@@ -84,6 +86,7 @@ ${HOME}/.config/git/config :
 	ln -sf $(realpath ./gitconfig) $@
 
 
+
 mpv : ${HOME}/.config/mpv/mpv.conf
 
 ${HOME}/.config/mpv/mpv.conf : mpv.conf
@@ -91,6 +94,7 @@ ${HOME}/.config/mpv/mpv.conf : mpv.conf
 	ln -sf $(realpath ./mpv.conf) $@
 
 
+
 bash : ${HOME}/.bashrc \
        ${HOME}/.bash_aliases \
        fortune
@@ -105,6 +109,7 @@ ${HOME}/.bash_aliases : bash_aliases
 	cp --update bash_aliases $@
 
 
+
 ${HOME}/.irbrc : irbrc
 	cat $< > $@
 
@@ -113,11 +118,13 @@ ${HOME}/.rdbgrc :
 	echo "config set skip_path /\/\.asdf\/installs\/ruby\//" > $@
 
 
+
 ${HOME}/.xprofile : nvidia-xprofile
 	## Avoid screen tearing in Xorg
 	cat nvidia-xprofile > $@
 
 
+
 languagetool : ${HOME}/.local/LanguageTool
 
 ${HOME}/.local/LanguageTool : ${HOME}/.local/LanguageTool-6.6.zip
@@ -129,6 +136,7 @@ ${HOME}/.local/LanguageTool-6.6.zip :
 	wget -O $@ "https://languagetool.org/download/LanguageTool-6.6.zip"
 
 
+
 asdf-vm : bash asdf-nodejs asdf-ruby ${HOME}/.local/bin/asdf
 
 ${HOME}/.local/bin/asdf : ${HOME}/.local/asdf-v0.18.0-linux-amd64.tar.gz
@@ -140,18 +148,21 @@ ${HOME}/.local/asdf-v0.18.0-linux-amd64.tar.gz :
 	"https://github.com/asdf-vm/asdf/releases/download/v0.18.0/$(@F)"
 
 
+
 asdf-nodejs : | ${HOME}/.asdf/plugins/nodejs
 
 ${HOME}/.asdf/plugins/nodejs : | ${HOME}/.local/bin/asdf
 	$| plugin add nodejs "https://github.com/asdf-vm/asdf-nodejs.git"
 
 
+
 asdf-ruby : | ${HOME}/.asdf/plugins/ruby
 
 ${HOME}/.asdf/plugins/ruby : | ${HOME}/.local/bin/asdf
 	$| plugin add ruby "https://github.com/asdf-vm/asdf-ruby.git"
 
 
+
 emacs : ${EMACS_D}/init.el ${EMACS_D}/custom.el \
         ${EMACS_D}/elisp   ${EMACS_D}/templates \
         ${HOME}/.local/share/emacs/bookmarks    \
@@ -182,6 +193,7 @@ ${HOME}/.local/state/emacs/projects :
 	echo ";;; -*- lisp-data -*-\n((\"$(subst //,/,${PWD}/)\"))" > $@
 
 
+
 fortune : | ${HOME}/.config/fortunes \
             ${HOME}/.config/fortunes/quotes.dat \
             ${HOME}/.config/fortunes/bible.dat
@@ -198,6 +210,7 @@ ${HOME}/.config/fortunes/bible.dat : ./fortunes/bible \
 	strfile -s $< $@
 
 
+
 emacs-gnome-keyboard :
 # You can use dconf-editor to browse, test some settings and do some
 # simple searches, but gsettings is better for searching since it
