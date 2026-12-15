@@ -211,6 +211,24 @@ ${HOME}/.config/fortunes/bible.dat : ./fortunes/bible \
 
 
 
+vim: | ${HOME}/.vim/vimrc                              \
+       ${HOME}/.vim/pack/plugins/start/tokyonight.vim  \
+       ${HOME}/.vim/pack/plugins/start/vim-sensible
+
+${HOME}/.vim/vimrc : | ./vimrc
+	mkdir -p $(@D)
+	ln -sf $(realpath $<) $@
+
+${HOME}/.vim/pack/plugins/start/tokyonight.vim :
+	mkdir -p $(@D)
+	git clone --depth 1 "https://github.com/DanBradbury/tokyonight.vim.git" $@
+
+${HOME}/.vim/pack/plugins/start/vim-sensible :
+	mkdir -p $(@D)
+	git clone --depth 1 "https://github.com/tpope/vim-sensible" $@
+
+
+
 emacs-gnome-keyboard :
 # You can use dconf-editor to browse, test some settings and do some
 # simple searches, but gsettings is better for searching since it
