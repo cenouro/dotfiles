@@ -87,6 +87,26 @@ ${HOME}/.config/git/config :
 
 
 
+ssh : | ${HOME}/.ssh              \
+        ${HOME}/.ssh/config       \
+        ${HOME}/.ssh/config.local
+
+${HOME}/.ssh :
+	mkdir -p  $@
+	chmod 700 $@
+
+${HOME}/.ssh/config : ./ssh_config | ${HOME}/.ssh
+	cp --update $< $@
+	chmod 600 $@
+
+${HOME}/.ssh/config.local : | ${HOME}/.ssh
+	echo "# This file is included by ~/.ssh/config"        >  $@
+	echo "# Use this file for local configurations that"   >> $@
+	echo "# should not be put under version control."      >> $@
+	chmod 600 $@
+
+
+
 mpv : ${HOME}/.config/mpv/mpv.conf
 
 ${HOME}/.config/mpv/mpv.conf : mpv.conf

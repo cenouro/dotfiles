@@ -1,0 +1,5 @@
+HashKnownHosts no
+AddKeysToAgent confirm 4h
+
+Include ./config.local
+
