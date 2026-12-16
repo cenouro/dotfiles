@@ -1,7 +1,7 @@
 [user]
     name = Mario Maia
-    email = mario.mtbr+github@outlook.com
-    signingkey = 249BCCD1!
+    email = mario.mtbr@outlook.com
+    signingkey = BE89B5ECF0F017A7!
 [core]
     editor = nvim
     autocrlf = input
