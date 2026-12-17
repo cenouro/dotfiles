@@ -1,3 +1,24 @@
+2026-12-17  Mario Maia  <mario.mtbr+github@outlook.com>
+
+	* gitconfig: Updated with my new GPG signing-key and email.
+
+	* ssh_config: Personal ssh_config (which is deployed to
+	~/.ssh/config) has been created. Very basic, has sane defaults and
+	also includes a local configuration file, where Hosts can be setup
+	whithout being added to version control.
+
+	* vimrc: A minimal configuration has been created. The
+	configuration consists of vim-sensible, some sane defaults and the
+	tokyonight colorscheme. This provides a good experience when using
+	Vim to edit ssh_config files or even when using sudoedit.
+
+	* Makefile: Added lots of "section separators"; the code is much
+	more visually pleasing now. New recipes added: vim and ssh (for
+	user's ssh_config, deployed to ~/.ssh/config).
+
+	* init.el (:page-break-lines): Enabled this package for the
+	Makefile so that "^L" can be used to separate sections.
+
 2026-12-14  Mario Maia  <mario.mtbr+github@outlook.com>
 
 	* bookmarks: Two entries and, more importantly, annotations have
