@@ -210,7 +210,7 @@ ${HOME}/.local/state/emacs/projects :
 # path ends with exactly one trailing /, which seems to be project.el
 # new standard. Having no trailing / still works, but then project.el
 # will add a second, redundant entry containing a trailing /.
-	echo ";;; -*- lisp-data -*-\n((\"$(subst //,/,${PWD}/)\"))" > $@
+	printf ";;; -*- lisp-data -*-\n((\"$(subst //,/,${PWD}/)\"))\n" > $@
 
 
 
