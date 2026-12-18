@@ -144,6 +144,15 @@ archive. It's default value is \"gnu\"."
     (package-vc-install url)))
 
 
+(defun height-from-pixelsize-and-dpi (pixelsize dpi)
+  "To be used in `set-face-attribute'
+
+The function `set-face-attribute' uses height to set the font size. This
+function calculates the correct height value that represents the desired
+PIXELSIZE taking in consideration also the DPI value."
+  (/ (* pixelsize 72 10) dpi))
+
+
 (with-eval-after-load 'flymake
   (defun elisp/flymake-mode-without-byte-compile ()
     "Disable `elisp-flymake-byte-compile' and start `flymake-mode'.

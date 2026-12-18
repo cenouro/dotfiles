@@ -77,7 +77,7 @@ See `comint-send-invisible' for security note."
 ;; Typeface
 (set-face-attribute 'default nil
                     :family "JetBrains Mono"
-                    ;; :height 140
+                    :height (height-from-pixelsize-and-dpi 18 120)
                     :slant  'normal
                     :weight 'normal
                     :width  'normal)
