@@ -237,7 +237,7 @@ vim: | ${HOME}/.vim/vimrc                              \
 
 ${HOME}/.vim/vimrc : | ./vimrc
 	mkdir -p $(@D)
-	ln -sf $(realpath $<) $@
+	ln -sf $(realpath $(firstword $|)) $@
 
 ${HOME}/.vim/pack/plugins/start/tokyonight.vim :
 	mkdir -p $(@D)
