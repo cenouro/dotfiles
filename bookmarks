@@ -2,15 +2,15 @@
 ;;; This format is meant to be slightly human-readable;
 ;;; nevertheless, you probably don't want to edit it.
 ;;; -*- End Of Bookmark File Format Version Stamp -*-
-(("Keyboard configuration"
+(("Keyboard Configuration"
  (front-context-string . "DESCRIPTION\n    ")
  (rear-context-string . "iguration file\n\n")
  (position . 126)
- (last-modified 27423 27371 975398 429000)
+ (last-modified 27430 14464 762032 381000)
  (location . "woman /usr/share/man/man5/keyboard.5.gz")
  (man-args . "/usr/share/man/man5/keyboard.5.gz")
  (handler . woman-bookmark-jump)
- (annotation . "\nThese are the options I'm currently using. They work in Xorg; haven't\ntested them in Wayland.\n\nIn /etc/default/keyboard:\n\nXKBOPTIONS=\"ctrl:nocaps,lv3:ralt_alt,altwin:menu_win,terminate:ctrl_alt_bksp\"\n\n\nIn ~/.Xmodmap, to make Scroll Lock stop being useless and work as\nAltGr, since I want my Right Alt to work the same as Left Alt.\n\nkeycode 78 = ISO_Level3_Shift\n\n\n\nEdit the value of XKBOPTIONS in the file /etc/default/keyboard. Valid\nvalues are described in /usr/share/X11/xkb/rules/base.lst.\n\nThe options only take effect after the system is rebooted. However,\nit's possible to test options using setxkbmap(1):\n\n	$ setxkbmap -option \"ctrl:nocaps\"\n\nMultiple options can be provided, and an empty option erases all\npreviously specified options.\n\n	$ setxkbmap -option \"\" -option \"ctrl:nocaps\"\n\n\nTo test the Scroll Lock configuration, use\n\n	$ xmodmap -e \"keycode 78 = ISO_Level3_Shift\""))
+ (annotation . "\nThese are the options I'm currently using in Xorg:\n\n	XKBOPTIONS=\"ctrl:nocaps,lv3:ralt_alt,altwin:menu_win,terminate:ctrl_alt_bksp\"\n	keycode 78 = ISO_Level3_Shift\n\nValid values for XKBOPTIONS (and other related variables) are\ndescribed in /usr/share/X11/xkb/rules/base.lst.\n\n\nTo configure the \"keycode 78\" option, add it to ~/.Xmodmap. It makes\nScroll Lock act as AltGr. Scroll Lock is useless anyway, and since I\nlike to remap my Right Alt to work the same as Left Alt, this mapping\nis essential in providing access to AltGr.\n\n\nNow, how to configure XKBOPTIONS:\n\n	* on Debian, just edit /etc/default/keyboard and reboot\n	* on openSUSE, the command localectl(1) has to be used\n\nMaybe localectl also works on Debian, but I haven't tested. Anyway,\nheres how to used it:\n\n$ sudo localectl set-x11-keymap br pc104 \"\" \\\n\"ctrl:nocaps,lv3:ralt_alt,altwin:menu_win,terminate:ctrl_alt_bksp\"\n\n(the empty \"\" is used to skip the keyboard variant field)\n\nTwo files will be written by localectl:\n\n	* /etc/vconsole.conf, which configures consoles\n	* /etc/X11/xorg.conf.d/00-keyboard.conf, which configures Xorg\n\n\n\nIt's possible to test options using setxkbmap(1):\n\n	$ setxkbmap -option \"ctrl:nocaps\"\n\nMultiple options can be provided, and an empty option erases all\npreviously specified options.\n\n	$ setxkbmap -option \"\" -option \"ctrl:nocaps\"\n\nTo test the Scroll Lock configuration, use\n\n	$ xmodmap -e \"keycode 78 = ISO_Level3_Shift\"\n"))
 ("(gpg) Specify a User ID				[fingerprint, keyid]"
  (front-context-string . "7 How to Specify")
  (rear-context-string . "EMON,  Up: Top\n\n")
