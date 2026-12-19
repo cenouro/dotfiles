@@ -153,6 +153,14 @@ PIXELSIZE taking in consideration also the DPI value."
   (/ (* pixelsize 72 10) dpi))
 
 
+(defun my/bookmark-save ()
+  "Like `bookmark-save', but doesn't take any argument.
+
+To be used in an advice for `bookmark-edit-annotation-confirm', where
+functions must accept the same arguments."
+  (bookmark-save))
+
+
 (with-eval-after-load 'flymake
   (defun elisp/flymake-mode-without-byte-compile ()
     "Disable `elisp-flymake-byte-compile' and start `flymake-mode'.

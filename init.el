@@ -271,8 +271,8 @@
   (with-eval-after-load 'ruby-mode
     (require 'init-ruby)))
 
-
 
+
 (prog1 :bookmark
   (my/customize-set-variable
    "This ensures enough space for showing appended '[tags]' when"
@@ -281,8 +281,17 @@
   (setopt bookmark-default-file      "~/.local/share/emacs/bookmarks"
           bookmark-save-flag         1
           bookmark-automatically-show-annotations t)
+
+  ;; `bookmark-save-flag' only works when bookmarks themselves are
+  ;; modified, such as when a bookmark is renamed or added. It DOESN'T
+  ;; work when the annotations of a bookmark are modified (in this
+  ;; case, it will still save when Emacs exits). The following advice
+  ;; ensures `bookmark-save' is called after annotations are modified.
+  (advice-add 'bookmark-edit-annotation-confirm :after #'my/bookmark-save)
+
   (with-eval-after-load 'init-flymake
     (add-hook 'bookmark-edit-annotation-mode-hook #'my/flymake-languagetool-load)))
+
 
 (prog1 :dired
   (with-eval-after-load 'dired
