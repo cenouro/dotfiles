@@ -109,7 +109,7 @@ ${HOME}/.ssh/config.local : | ${HOME}/.ssh
 
 mpv : ${HOME}/.config/mpv/mpv.conf
 
-${HOME}/.config/mpv/mpv.conf : mpv.conf
+${HOME}/.config/mpv/mpv.conf :
 	mkdir -p $(@D)
 	ln -sf $(realpath ./mpv.conf) $@
 
@@ -200,7 +200,7 @@ ${EMACS_D}/elisp     \
 ${EMACS_D}/templates : | ${EMACS_D}
 	ln -sf $(realpath ./$(@F)) ${EMACS_D}
 
-${HOME}/.local/share/emacs/bookmarks : bookmarks
+${HOME}/.local/share/emacs/bookmarks :
 	mkdir -p $(@D)
 	ln -sf $(realpath ./bookmarks) $@
 
@@ -218,7 +218,7 @@ fortune : | ${HOME}/.config/fortunes \
             ${HOME}/.config/fortunes/quotes.dat \
             ${HOME}/.config/fortunes/bible.dat
 
-${HOME}/.config/fortunes : | fortunes
+${HOME}/.config/fortunes :
 	ln -sf $(realpath ./fortunes) $@
 
 ${HOME}/.config/fortunes/quotes.dat : ./fortunes/quotes \
@@ -235,9 +235,9 @@ vim: | ${HOME}/.vim/vimrc                              \
        ${HOME}/.vim/pack/plugins/start/tokyonight.vim  \
        ${HOME}/.vim/pack/plugins/start/vim-sensible
 
-${HOME}/.vim/vimrc : | ./vimrc
+${HOME}/.vim/vimrc :
 	mkdir -p $(@D)
-	ln -sf $(realpath $(firstword $|)) $@
+	ln -sf $(realpath ./vimrc) $@
 
 ${HOME}/.vim/pack/plugins/start/tokyonight.vim :
 	mkdir -p $(@D)
