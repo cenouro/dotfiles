@@ -75,7 +75,7 @@ install : /etc/apt/preferences.d/blacklist
 	apt update && apt install -y ${PACKAGES} ${BUILD_ESSENTIAL}
 
 /etc/apt/preferences.d/blacklist : apt-blacklist
-	cp --update apt-blacklist $@
+	cp --update=all apt-blacklist $@
 
 
 
@@ -96,7 +96,7 @@ ${HOME}/.ssh :
 	chmod 700 $@
 
 ${HOME}/.ssh/config : ./ssh_config | ${HOME}/.ssh
-	cp --update $< $@
+	cp --update=all $< $@
 	chmod 600 $@
 
 ${HOME}/.ssh/config.local : | ${HOME}/.ssh
@@ -126,7 +126,7 @@ ${HOME}/.bashrc : /etc/skel/.bashrc bashrc
 	head --lines=-3 ./bashrc | cat /etc/skel/.bashrc - > $@
 
 ${HOME}/.bash_aliases : bash_aliases
-	cp --update bash_aliases $@
+	cp --update=all bash_aliases $@
 
 
 
