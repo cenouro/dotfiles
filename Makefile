@@ -131,7 +131,7 @@ ${HOME}/.bash_aliases : bash_aliases
 
 
 ${HOME}/.irbrc : irbrc
-	cat $< > $@
+	cp --update=all $< $@
 
 ${HOME}/.rdbgrc :
 	## Don't step into gems when debugging ruby code
@@ -141,7 +141,7 @@ ${HOME}/.rdbgrc :
 
 ${HOME}/.xprofile : nvidia-xprofile
 	## Avoid screen tearing in Xorg
-	cat nvidia-xprofile > $@
+	cp --update=all $< $@
 
 
 
