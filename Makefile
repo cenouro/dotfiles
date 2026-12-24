@@ -219,7 +219,7 @@ ${HOME}/.config/fortunes/quotes.dat : ./fortunes/quotes \
 	strfile -s $< $@
 
 ${HOME}/.config/fortunes/bible.dat : ./fortunes/bible \
-                                      | ${HOME}/.config/fortunes
+                                     | ${HOME}/.config/fortunes
 	strfile -s $< $@
 
 
