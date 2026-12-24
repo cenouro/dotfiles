@@ -24,6 +24,11 @@ alias backup-gpg='gpg -o private.gpg --export-options backup --export-secret-key
 alias restore-gpg='gpg --import-options restore --import'
 
 
+if [[ -s "${HOME}/.bashrc.local" ]]; then
+    source ${HOME}/.bashrc.local
+fi
+
+
 # Local Variables:
 # mode: sh
 # End:
