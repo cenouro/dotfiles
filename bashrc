@@ -1,3 +1,6 @@
+if [[ -s "/etc/skel/.bashrc" ]]; then
+    source "etc/skel/.bashrc"
+fi
 
 if ! [[ ${PATH} =~ "${HOME}/.local/bin" ]]; then
     export PATH="${HOME}/.local/bin:${PATH}"
@@ -10,10 +13,16 @@ fi
 
 if ( command -v fortune &> /dev/null ) && [ -d "${HOME}/.config/fortunes" ]
 then
-    echo ''
+    printf "\n"
     fortune ${HOME}/.config/fortunes
-    echo ''
+    printf "\n"
 fi
+
+
+# Reference: https://www.jwillikers.com/backup-and-restore-a-gpg-key
+alias backup-gpg='gpg -o private.gpg --export-options backup --export-secret-keys'
+alias restore-gpg='gpg --import-options restore --import'
+
 
 # Local Variables:
 # mode: sh

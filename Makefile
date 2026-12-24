@@ -116,17 +116,10 @@ ${HOME}/.config/mpv/mpv.conf :
 
 
 bash : ${HOME}/.bashrc \
-       ${HOME}/.bash_aliases \
        fortune
 
-${HOME}/.bashrc : /etc/skel/.bashrc bashrc
-	## Assemble ~/.bashrc
-# head and the "-" as argument to cat are used in order to filter out
-# the Local Variable list pertinent to Emacs in ./bashrc.
-	head --lines=-3 ./bashrc | cat /etc/skel/.bashrc - > $@
-
-${HOME}/.bash_aliases : bash_aliases
-	cp --update=all bash_aliases $@
+${HOME}/.bashrc : bashrc
+	cp --update=all $< $@
 
 
 
