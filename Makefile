@@ -100,9 +100,7 @@ ${HOME}/.ssh/config : ./ssh_config | ${HOME}/.ssh
 	chmod 600 $@
 
 ${HOME}/.ssh/config.local : | ${HOME}/.ssh
-	echo "# This file is included by ~/.ssh/config"        >  $@
-	echo "# Use this file for local configurations that"   >> $@
-	echo "# should not be put under version control."      >> $@
+	touch $@
 	chmod 600 $@
 
 

@@ -1,3 +1,6 @@
+# This file (~/.ssh/config) is under version control. For 'local'
+# configurations, use ~/.ssh/config.local.
+
 HashKnownHosts no
 AddKeysToAgent 30m
 
